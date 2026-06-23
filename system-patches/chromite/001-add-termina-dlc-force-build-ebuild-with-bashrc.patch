@@ -1,0 +1,95 @@
+diff --git a/lib/dlc_allowlist.py b/lib/dlc_allowlist.py
+index c4f5b7b78..7e39abb5c 100644
+--- a/lib/dlc_allowlist.py
++++ b/lib/dlc_allowlist.py
+@@ -14,7 +14,7 @@ from typing import Pattern, Tuple
+ 
+ # Add DLC ID that requires factory installation.
+ # By default, factory installed DLCs are allowed to be powerwash safe.
+-DLC_FACTORY_INSTALL = (r"sample-dlc",)
++DLC_FACTORY_INSTALL = (r"sample-dlc", r"termina-dlc", r"termina-tools-dlc")
+ 
+ # Add DLC ID that requires factory installation with regex matching.
+ # By default, factory installed DLCs are allowed to be powerwash safe.
+diff --git a/service/sysroot.py b/service/sysroot.py
+index 50910d0f4..36032ed08 100644
+--- a/service/sysroot.py
++++ b/service/sysroot.py
+@@ -1117,6 +1117,18 @@ def BuildPackages(
+                             ]
+                         )
+ 
++                    # Add packages with .bashrc files to usepkg-exclude
++                    # These packages have custom patches and must be built from source
++                    patched_pkgs = _GetPatchedPackagesFromBashrc(sysroot)
++                    if patched_pkgs:
++                        patched_pkgs_str = " ".join(patched_pkgs)
++                        emerge_flags.append(f"--usepkg-exclude={patched_pkgs_str}")
++                        logging.info(
++                            "Excluding %d patched packages from binary package use: %s",
++                            len(patched_pkgs),
++                            patched_pkgs_str,
++                        )
++
+                     sdk_pkgs = " ".join(_CRITICAL_SDK_PACKAGES)
+                     emerge_flags.extend(
+                         [
+@@ -1190,6 +1202,58 @@ def _LogBinhostAge(binhosts: List[str], date_threshold: int) -> None:
+             )
+ 
+ 
++def _GetPatchedPackagesFromBashrc(sysroot: sysroot_lib.Sysroot) -> List[str]:
++    """Get packages with .bashrc files from board overlays.
++
++    Scans board overlays (excluding chromiumos, eclass, portage-stable) for
++    .bashrc files and extracts CATALOG/PACKAGE names. These packages typically
++    have custom patches and should be built from source rather than using
++    binary packages.
++
++    Args:
++        sysroot: The sysroot to scan overlays for.
++
++    Returns:
++        List of package names in CATALOG/PACKAGE format.
++    """
++    patched_packages = []
++    excluded_overlays = {"chromiumos", "eclass", "portage-stable"}
++
++    # Get all overlays for the sysroot
++    overlays = sysroot.get_overlays()
++
++    for overlay in overlays:
++        # Check if overlay name contains any excluded strings
++        overlay_name = overlay.name
++        if any(excluded in overlay_name for excluded in excluded_overlays):
++            continue
++
++        # Find all .bashrc files in this overlay
++        bashrc_files = overlay.glob("**/*.bashrc")
++
++        for bashrc in bashrc_files:
++            # Skip profiles/base/profile.bashrc (overlay-wide configuration)
++            relative_path = bashrc.relative_to(overlay)
++            if str(relative_path) == "profiles/base/profile.bashrc":
++                continue
++
++            # Extract CATALOG/PACKAGE from path
++            # Path structure: overlay_path/CATALOG/PACKAGE/*.bashrc
++            parts = relative_path.parts
++
++            if len(parts) >= 2:
++                catalog = parts[0]
++                # Skip if catalog name contains '.' (not a valid package category)
++                if "." in catalog:
++                    continue
++                # CATALOG/PACKAGE
++                package_name = f"{catalog}/{parts[1]}"
++                if package_name not in patched_packages:
++                    patched_packages.append(package_name)
++
++    return patched_packages
++
++
+ def _GetCrosWorkonPackages(sysroot: Union[str, os.PathLike]) -> _PACKAGE_LIST:
+     """Get cros_workon packages.
+ 

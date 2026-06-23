@@ -1,0 +1,27 @@
+diff --git a/chromeos/config/make.conf.amd64-host b/chromeos/config/make.conf.amd64-host
+index e7d273930b39..142c938bc0df 100644
+--- a/chromeos/config/make.conf.amd64-host
++++ b/chromeos/config/make.conf.amd64-host
+@@ -15,6 +15,7 @@ PORTDIR_OVERLAY="
+   /mnt/host/source/src/third_party/chromiumos-overlay
+   /mnt/host/source/src/third_party/eclass-overlay
+   /mnt/host/source/src/overlays/overlay-amd64-host
++  /mnt/host/source/src/overlays/overlay-fydroid-host
+ "
+ 
+ # Where to store built packages.
+diff --git a/profiles/targets/sdk/package.mask b/profiles/targets/sdk/package.mask
+index 49dab157896b..f6a937d96b0c 100644
+--- a/profiles/targets/sdk/package.mask
++++ b/profiles/targets/sdk/package.mask
+@@ -20,8 +20,8 @@ dev-libs/libusb-compat
+ sys-apps/shadow
+ 
+ # Mask packages that should never show up in the SDK.
+-app-editors/vim
+-app-editors/vim-core
++#app-editors/vim
++#app-editors/vim-core
+ chromeos-base/attestation-client
+ chromeos-base/bootlockbox-client
+ chromeos-base/chaps-client
