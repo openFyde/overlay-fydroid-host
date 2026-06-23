@@ -65,13 +65,34 @@ The stock SDK masks `app-editors/vim` and `app-editors/vim-core`.
 `profiles/base/package.unmask` re-enables them so `vim` is available inside the
 FydeOS SDK chroot.
 
+## Installing the packages into the SDK
+
+Once `repo sync` has completed, enter the CrOS SDK environment and emerge the
+packages you need:
+
+```
+# Update the SELinux build tools (checkpolicy, secilc, libsepol).
+sudo emerge update-selinux-tools
+
+# Install vim.
+sudo emerge app-editors/vim
+```
+
 ## `system-patches/`
 
 This directory holds patches that must be applied to **other** trees (outside
 this overlay) to wire it into the SDK build. They are not Portage ebuild
 patches — they patch the SDK source itself.
 
-- **`chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch`**
+Each patch's directory **mirrors the path of the target git project relative to
+the CrOS source root**, so the target is unambiguous:
+
+| Patch | Target project |
+| --- | --- |
+| `src/third_party/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch` | `<cros-root>/src/third_party/chromiumos-overlay` |
+| `chromite/001-add-termina-dlc-force-build-ebuild-with-bashrc.patch` | `<cros-root>/chromite` |
+
+- **`…/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch`**
   - Adds `overlay-fydroid-host` to `PORTDIR_OVERLAY` in
     `chromeos/config/make.conf.amd64-host` so the SDK build picks it up.
   - Un-masks `app-editors/vim` / `app-editors/vim-core` in
@@ -83,6 +104,35 @@ patches — they patch the SDK source itself.
   - Teaches `service/sysroot.py` to scan board overlays for `.bashrc` files and
     add those (patched) packages to `--usepkg-exclude`, forcing them to build
     from source instead of using prebuilt binary packages.
+
+### Applying the system patches
+
+Use `system-patches/apply-patches.sh` to apply every patch above. Run it from
+**outside** the SDK chroot, on the host, before building the SDK:
+
+```
+./src/overlays/overlay-fydroid-host/system-patches/apply-patches.sh
+```
+
+The script:
+
+- locates the CrOS source root by walking up to the `.repo` directory, so it
+  can be invoked from any working directory;
+- derives each target from the patch's sub-directory (no hard-coded paths), then
+  for every `*.patch`:
+  - **skips** it if it is already applied (a reverse-apply check succeeds),
+  - **applies** it if it applies cleanly,
+  - **errors** otherwise, leaving that target untouched.
+
+It is idempotent — safe to re-run — and exits non-zero if any patch fails to
+apply, making it suitable for a build/setup step. Example output:
+
+```
+skip  : chromite/001-add-termina-dlc-force-build-ebuild-with-bashrc.patch (already applied)
+apply : src/third_party/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch
+----
+applied=1 skipped=1
+```
 
 ## Directory structure
 
@@ -100,7 +150,10 @@ overlay-fydroid-host/
 ├── sys-apps/secilc/
 ├── sys-libs/libsepol/
 ├── virtual/update-selinux-tools/   # meta-package: SELinux host tools
-└── system-patches/                 # patches applied to chromiumos-overlay & chromite
+└── system-patches/                 # patches applied to chromite & chromiumos-overlay
+    ├── apply-patches.sh            # check-and-apply driver (idempotent)
+    ├── chromite/
+    └── src/third_party/chromiumos-overlay/
 ```
 
 ## Adding a package
