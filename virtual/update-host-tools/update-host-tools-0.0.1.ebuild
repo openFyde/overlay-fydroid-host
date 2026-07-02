@@ -3,7 +3,7 @@
 
 EAPI="7"
 
-DESCRIPTION="empty project"
+DESCRIPTION="Meta-package pulling in the FydeOS SDK host build tools"
 HOMEPAGE="http://fydeos.com"
 
 LICENSE="BSD-Google"
@@ -14,6 +14,10 @@ IUSE=""
 RDEPEND="
   sys-apps/checkpolicy
   sys-apps/secilc
+  dev-util/mesa_clc
+  dev-util/cbindgen
+  dev-util/bindgen
+  >=dev-build/meson-1.7.0
 "
 
 DEPEND="${RDEPEND}"

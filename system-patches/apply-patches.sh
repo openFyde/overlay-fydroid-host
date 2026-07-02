@@ -16,6 +16,12 @@
 #   * skips it if it is already applied (reverse-apply check succeeds),
 #   * applies it if it applies cleanly,
 #   * reports an error otherwise (and leaves the tree untouched for that patch).
+#
+# In addition, any file shipped under a mirrored ".../licenses/<name>" directory
+# is copied into the matching target tree. This installs stock license files
+# that upstream CrOS lacks but our packages need (e.g. Unicode-3.0, required by
+# the Rust crates that dev-util/bindgen, dev-util/cbindgen and media-libs/mesa-iris
+# pull in).
 
 set -euo pipefail
 
@@ -79,6 +85,34 @@ for patch in "${patches[@]}"; do
   else
     echo "ERROR : ${rel_dir}/${patch_name} does not apply cleanly to ${target_dir}" >&2
     fail=1
+  fi
+done
+
+# Install license files shipped under any ".../licenses/<name>" directory into
+# the matching target tree (mirrored the same way as patches).
+shopt -s nullglob globstar
+license_files=("${SCRIPT_DIR}"/**/licenses/*)
+shopt -u nullglob globstar
+
+for lic in "${license_files[@]}"; do
+  [[ -f "${lic}" ]] || continue
+  lic_name="$(basename "${lic}")"
+  rel_dir="$(dirname "${lic#"${SCRIPT_DIR}"/}")"
+  target_dir="${CROS_ROOT}/${rel_dir}"
+
+  if [[ ! -d "${target_dir}" ]]; then
+    echo "ERROR: [${rel_dir}] target directory not found: ${target_dir}" >&2
+    fail=1
+    continue
+  fi
+
+  if cmp -s "${lic}" "${target_dir}/${lic_name}"; then
+    echo "skip  : ${rel_dir}/${lic_name} (already installed)"
+    skipped=$((skipped + 1))
+  else
+    cp "${lic}" "${target_dir}/${lic_name}"
+    echo "copy  : ${rel_dir}/${lic_name}"
+    applied=$((applied + 1))
   fi
 done
 

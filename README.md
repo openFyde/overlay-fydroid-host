@@ -36,7 +36,7 @@ userland compilers on the build host. These are not part of the stock SDK:
 | `sys-apps/checkpolicy` | SELinux policy compiler |
 | `sys-apps/secilc` | SELinux Common Intermediate Language (CIL) compiler |
 | `sys-libs/libsepol` | SELinux binary policy representation library |
-| `virtual/update-selinux-tools` | Meta-package pulling in `checkpolicy` + `secilc` |
+| `virtual/update-host-tools` | Meta-package pulling in every SDK host tool below (SELinux + Mesa) |
 
 Notable patches:
 - `sys-apps/secilc` — `secilc-2.7-add-ability-to-redeclare-types-attributes.patch`
@@ -44,6 +44,23 @@ Notable patches:
 
 `OWNERS` files in these packages reference
 `chromiumos/platform2:/sepolicy/OWNERS`.
+
+### Mesa 26 / NVK host build tools
+
+Building the latest Mesa (`media-libs/mesa-iris`, Intel iris + NVIDIA
+nouveau/NVK) for a board needs several build-machine tools that the stock SDK
+either renamed, lacks, or ships too old. These live here so they build into the
+SDK and satisfy `mesa-iris`'s `BDEPEND`:
+
+| Package | Purpose |
+| --- | --- |
+| `dev-util/mesa_clc` | Mesa 26's unified OpenCL-C→SPIR-V compiler (replaces the old per-driver `intel_clc`); runs on the build machine |
+| `dev-util/cbindgen` | Rust→C binding generator (≥0.28) required by NVK's NAK compiler |
+| `dev-util/bindgen` | C→Rust binding generator (≥0.71); installed as `/usr/bin/bindgen-mesa` (a wrapper that strips rustc's `-nightly` suffix) so it does not collide with the SDK-locked `dev-rust/bindgen` |
+| `dev-build/meson` | Meson **1.7.0** bump (the stock SDK ships 1.5.1; Mesa 26's Rust support needs ≥1.7.0) |
+
+The `virtual/update-host-tools` meta-package pulls in all of the above plus the
+SELinux tools, so a single emerge updates the whole host tool set.
 
 ### Patch / build helper tools
 
@@ -71,8 +88,9 @@ Once `repo sync` has completed, enter the CrOS SDK environment and emerge the
 packages you need:
 
 ```
-# Update the SELinux build tools (checkpolicy, secilc, libsepol).
-sudo emerge update-selinux-tools
+# Update every host build tool (SELinux compilers + Mesa host tools:
+# mesa_clc, cbindgen, bindgen, and the meson 1.7.0 bump).
+sudo emerge update-host-tools
 
 # Install vim.
 sudo emerge app-editors/vim
@@ -91,6 +109,18 @@ the CrOS source root**, so the target is unambiguous:
 | --- | --- |
 | `src/third_party/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch` | `<cros-root>/src/third_party/chromiumos-overlay` |
 | `chromite/001-add-termina-dlc-force-build-ebuild-with-bashrc.patch` | `<cros-root>/chromite` |
+
+The same mirroring is used for **license files** shipped under a `.../licenses/`
+sub-directory; these are *copied* (not patched) into the target tree:
+
+| License file | Target |
+| --- | --- |
+| `src/third_party/chromiumos-overlay/licenses/Unicode-3.0` | `<cros-root>/src/third_party/chromiumos-overlay/licenses/Unicode-3.0` |
+
+`Unicode-3.0` is a stock license that upstream CrOS does not carry, but it is
+referenced by the Rust crates pulled in by `dev-util/bindgen`,
+`dev-util/cbindgen`, and `media-libs/mesa-iris` (NVK), so their license
+generation fails without it.
 
 - **`…/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch`**
   - Adds `overlay-fydroid-host` to `PORTDIR_OVERLAY` in
@@ -122,7 +152,10 @@ The script:
   for every `*.patch`:
   - **skips** it if it is already applied (a reverse-apply check succeeds),
   - **applies** it if it applies cleanly,
-  - **errors** otherwise, leaving that target untouched.
+  - **errors** otherwise, leaving that target untouched;
+- then, for every file under a mirrored `.../licenses/` directory:
+  - **skips** it if the target already matches (`cmp`),
+  - **copies** it into the target tree otherwise.
 
 It is idempotent — safe to re-run — and exits non-zero if any patch fails to
 apply, making it suitable for a build/setup step. Example output:
@@ -130,8 +163,9 @@ apply, making it suitable for a build/setup step. Example output:
 ```
 skip  : chromite/001-add-termina-dlc-force-build-ebuild-with-bashrc.patch (already applied)
 apply : src/third_party/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch
+copy  : src/third_party/chromiumos-overlay/licenses/Unicode-3.0
 ----
-applied=1 skipped=1
+applied=2 skipped=1
 ```
 
 ## Directory structure
@@ -142,18 +176,23 @@ overlay-fydroid-host/
 ├── profiles/base/
 │   ├── parent                      # inherits amd64-host:base
 │   └── package.unmask              # un-masks vim / vim-core
+├── dev-build/meson/                # meson 1.7.0 bump (Mesa 26 Rust needs >=1.7)
 ├── dev-libs/libsodium/
+├── dev-util/bindgen/               # bindgen >=0.71 -> /usr/bin/bindgen-mesa
+├── dev-util/cbindgen/              # cbindgen >=0.28 (NVK)
 ├── dev-util/diffstat/
+├── dev-util/mesa_clc/              # Mesa 26 host OpenCL-C compiler
 ├── dev-util/quilt/
 ├── sys-apps/checkpolicy/
 ├── sys-apps/ed/
 ├── sys-apps/secilc/
 ├── sys-libs/libsepol/
-├── virtual/update-selinux-tools/   # meta-package: SELinux host tools
-└── system-patches/                 # patches applied to chromite & chromiumos-overlay
-    ├── apply-patches.sh            # check-and-apply driver (idempotent)
+├── virtual/update-host-tools/      # meta-package: all SDK host tools (SELinux + Mesa)
+└── system-patches/                 # patches + licenses applied to chromite & chromiumos-overlay
+    ├── apply-patches.sh            # check-and-apply / install driver (idempotent)
     ├── chromite/
     └── src/third_party/chromiumos-overlay/
+        └── licenses/Unicode-3.0    # stock license installed into chromiumos-overlay
 ```
 
 ## Adding a package
