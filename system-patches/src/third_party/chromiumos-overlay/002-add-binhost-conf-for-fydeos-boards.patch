@@ -1,0 +1,600 @@
+diff --git a/chromeos/binhost/target/amd64-fydeos_apu-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_apu-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ad7c7fb01a0f
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_apu-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_apu-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_apu-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_apu-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_apu-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..49c4b082ee4b
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_apu-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_apu-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_apu-io/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_apu-zte-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_apu-zte-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..4869c7748632
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_apu-zte-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_apu-zte-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_apu-zte-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_apu-zte-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_apu-zte-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..57c83a44af67
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_apu-zte-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_apu-zte-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_apu-zte-io/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_iris-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_iris-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..4dc4d282a9c6
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_iris-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_iris-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_iris-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_iris-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_iris-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..6acaa79e2858
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_iris-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_iris-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_iris-io/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_iris-zte-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_iris-zte-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..d0c83a539a0d
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_iris-zte-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_iris-zte-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_iris-zte-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_iris-zte-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_iris-zte-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..419a00bc8a47
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_iris-zte-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_iris-zte-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_iris-zte-io/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_slim-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_slim-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..242efbec7b13
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_slim-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_slim-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_slim-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_slim-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_slim-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..29d8c60506e2
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_slim-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_slim-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_slim-io/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_slim-zte-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_slim-zte-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..496649d511ce
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_slim-zte-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_slim-zte-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_slim-zte-com/current"
+diff --git a/chromeos/binhost/target/amd64-fydeos_slim-zte-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-fydeos_slim-zte-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..70ba088ba8c4
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-fydeos_slim-zte-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-fydeos_slim-zte-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-fydeos_slim-zte-io/current"
+diff --git a/chromeos/binhost/target/amd64-openfyde_apu-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-openfyde_apu-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..5aad0aea0aa8
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-openfyde_apu-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-openfyde_apu --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-openfyde_apu/current"
+diff --git a/chromeos/binhost/target/amd64-openfyde_iris-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-openfyde_iris-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..1d6c5720f30e
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-openfyde_iris-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-openfyde_iris --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-openfyde_iris/current"
+diff --git a/chromeos/binhost/target/amd64-openfyde_slim-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-openfyde_slim-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..96cb7050ccd9
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-openfyde_slim-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-openfyde_slim --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-openfyde_slim/current"
+diff --git a/chromeos/binhost/target/amd64-openfyde_vmware-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-openfyde_vmware-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..813b95831957
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-openfyde_vmware-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-openfyde_vmware --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-openfyde_vmware/current"
+diff --git a/chromeos/binhost/target/amd64-vmware-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-vmware-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..0661cd4ea5ed
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-vmware-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-vmware-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-vmware-com/current"
+diff --git a/chromeos/binhost/target/amd64-vmware-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/amd64-vmware-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..90487abce1b5
+--- /dev/null
++++ b/chromeos/binhost/target/amd64-vmware-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=amd64-vmware-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/amd64-vmware-io/current"
+diff --git a/chromeos/binhost/target/arm64-openfyde_vmware-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/arm64-openfyde_vmware-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..5c965e20845b
+--- /dev/null
++++ b/chromeos/binhost/target/arm64-openfyde_vmware-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=arm64-openfyde_vmware --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/arm64-openfyde_vmware/current"
+diff --git a/chromeos/binhost/target/edge2-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/edge2-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..523b3174a114
+--- /dev/null
++++ b/chromeos/binhost/target/edge2-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=edge2-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/edge2-fydeos-com/current"
+diff --git a/chromeos/binhost/target/edge2-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/edge2-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..b4e6fcbd4117
+--- /dev/null
++++ b/chromeos/binhost/target/edge2-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=edge2-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/edge2-fydeos-io/current"
+diff --git a/chromeos/binhost/target/edge2-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/edge2-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..b22092f480be
+--- /dev/null
++++ b/chromeos/binhost/target/edge2-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=edge2-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/edge2-openfyde/current"
+diff --git a/chromeos/binhost/target/fydetab_duo-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/fydetab_duo-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ec2a599ffc56
+--- /dev/null
++++ b/chromeos/binhost/target/fydetab_duo-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=fydetab_duo-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/fydetab_duo-fydeos-com/current"
+diff --git a/chromeos/binhost/target/fydetab_duo-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/fydetab_duo-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ff1f64bafa22
+--- /dev/null
++++ b/chromeos/binhost/target/fydetab_duo-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=fydetab_duo-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/fydetab_duo-fydeos-io/current"
+diff --git a/chromeos/binhost/target/fydetab_duo-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/fydetab_duo-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..126afd8b34af
+--- /dev/null
++++ b/chromeos/binhost/target/fydetab_duo-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=fydetab_duo-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/fydetab_duo-openfyde/current"
+diff --git a/chromeos/binhost/target/kefka-fydeos-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/kefka-fydeos-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ab034ff04297
+--- /dev/null
++++ b/chromeos/binhost/target/kefka-fydeos-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=kefka-fydeos --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/kefka-fydeos/current"
+diff --git a/chromeos/binhost/target/orangepi5-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/orangepi5-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..8cf39af4bdcd
+--- /dev/null
++++ b/chromeos/binhost/target/orangepi5-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=orangepi5-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/orangepi5-fydeos-com/current"
+diff --git a/chromeos/binhost/target/orangepi5-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/orangepi5-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..582a1170377f
+--- /dev/null
++++ b/chromeos/binhost/target/orangepi5-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=orangepi5-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/orangepi5-fydeos-io/current"
+diff --git a/chromeos/binhost/target/orangepi5-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/orangepi5-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..df5979425e54
+--- /dev/null
++++ b/chromeos/binhost/target/orangepi5-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=orangepi5-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/orangepi5-openfyde/current"
+diff --git a/chromeos/binhost/target/rock5b-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rock5b-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..b8d6388ab9d0
+--- /dev/null
++++ b/chromeos/binhost/target/rock5b-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rock5b-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rock5b-fydeos-com/current"
+diff --git a/chromeos/binhost/target/rock5b-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rock5b-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..6f8212af15c8
+--- /dev/null
++++ b/chromeos/binhost/target/rock5b-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rock5b-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rock5b-fydeos-io/current"
+diff --git a/chromeos/binhost/target/rock5b-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rock5b-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..5921024894f2
+--- /dev/null
++++ b/chromeos/binhost/target/rock5b-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rock5b-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rock5b-openfyde/current"
+diff --git a/chromeos/binhost/target/rpi4-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi4-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..f8b4b52ba13b
+--- /dev/null
++++ b/chromeos/binhost/target/rpi4-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi4-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi4-fydeos-com/current"
+diff --git a/chromeos/binhost/target/rpi4-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi4-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..eefcb780ca3b
+--- /dev/null
++++ b/chromeos/binhost/target/rpi4-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi4-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi4-fydeos-io/current"
+diff --git a/chromeos/binhost/target/rpi4-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi4-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..51b9bda2bf35
+--- /dev/null
++++ b/chromeos/binhost/target/rpi4-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi4-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi4-openfyde/current"
+diff --git a/chromeos/binhost/target/rpi5-fydeos-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi5-fydeos-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..cfdf2b933f99
+--- /dev/null
++++ b/chromeos/binhost/target/rpi5-fydeos-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi5-fydeos-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi5-fydeos-com/current"
+diff --git a/chromeos/binhost/target/rpi5-fydeos-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi5-fydeos-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..2a7d4bf166cc
+--- /dev/null
++++ b/chromeos/binhost/target/rpi5-fydeos-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi5-fydeos-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi5-fydeos-io/current"
+diff --git a/chromeos/binhost/target/rpi5-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/rpi5-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..bf8e1bce6fb8
+--- /dev/null
++++ b/chromeos/binhost/target/rpi5-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=rpi5-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/rpi5-openfyde/current"
+diff --git a/chromeos/binhost/target/surface-go-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..809a1f304ed8
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go-com/current"
+diff --git a/chromeos/binhost/target/surface-go-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..aea37224b21e
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go-io/current"
+diff --git a/chromeos/binhost/target/surface-go2-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go2-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..9cb18ffe1c78
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go2-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go2-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go2-com/current"
+diff --git a/chromeos/binhost/target/surface-go2-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go2-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..d97865de8dd3
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go2-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go2-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go2-io/current"
+diff --git a/chromeos/binhost/target/surface-go3-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go3-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..fb09d2553c96
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go3-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go3-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go3-com/current"
+diff --git a/chromeos/binhost/target/surface-go3-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go3-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..4f0d037394df
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go3-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go3-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go3-io/current"
+diff --git a/chromeos/binhost/target/surface-go4-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go4-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..45c5bb69e7c5
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go4-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go4-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go4-com/current"
+diff --git a/chromeos/binhost/target/surface-go4-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-go4-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..f31d078ebfe5
+--- /dev/null
++++ b/chromeos/binhost/target/surface-go4-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-go4-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-go4-io/current"
+diff --git a/chromeos/binhost/target/surface-pro4-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro4-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ffb6368550db
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro4-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro4-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro4-com/current"
+diff --git a/chromeos/binhost/target/surface-pro4-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro4-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..594bba277c59
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro4-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro4-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro4-io/current"
+diff --git a/chromeos/binhost/target/surface-pro5-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro5-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..4579c33afb30
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro5-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro5-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro5-com/current"
+diff --git a/chromeos/binhost/target/surface-pro5-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro5-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..f4e2a310c0bb
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro5-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro5-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro5-io/current"
+diff --git a/chromeos/binhost/target/surface-pro6-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro6-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..ee9716a946a7
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro6-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro6-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro6-com/current"
+diff --git a/chromeos/binhost/target/surface-pro6-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro6-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..2e04d9fe257e
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro6-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro6-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro6-io/current"
+diff --git a/chromeos/binhost/target/surface-pro7-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro7-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..b9932bccdc70
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro7-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro7-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro7-com/current"
+diff --git a/chromeos/binhost/target/surface-pro7-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro7-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..802aa3cc7fec
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro7-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro7-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro7-io/current"
+diff --git a/chromeos/binhost/target/surface-pro7p-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro7p-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..9da1f6b39841
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro7p-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro7p-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro7p-com/current"
+diff --git a/chromeos/binhost/target/surface-pro7p-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro7p-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..fd19392c3fa5
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro7p-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro7p-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro7p-io/current"
+diff --git a/chromeos/binhost/target/surface-pro8-com-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro8-com-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..235181743939
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro8-com-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro8-com --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro8-com/current"
+diff --git a/chromeos/binhost/target/surface-pro8-io-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/surface-pro8-io-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..2b75e2e0be13
+--- /dev/null
++++ b/chromeos/binhost/target/surface-pro8-io-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=surface-pro8-io --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/surface-pro8-io/current"
+diff --git a/chromeos/binhost/target/xpressreal-fydeos-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/xpressreal-fydeos-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..edce3b2752a3
+--- /dev/null
++++ b/chromeos/binhost/target/xpressreal-fydeos-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=xpressreal-fydeos --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/xpressreal-fydeos/current"
+diff --git a/chromeos/binhost/target/xpressreal-openfyde-POSTSUBMIT_BINHOST.conf b/chromeos/binhost/target/xpressreal-openfyde-POSTSUBMIT_BINHOST.conf
+new file mode 100644
+index 000000000000..e3bf48e6bdac
+--- /dev/null
++++ b/chromeos/binhost/target/xpressreal-openfyde-POSTSUBMIT_BINHOST.conf
+@@ -0,0 +1,4 @@
++# FydeOS self-hosted binhost, published by flow/binhost-upload.sh.
++# After changing this URL run inside chroot:
++#   setup_board --board=xpressreal-openfyde --regen-configs
++POSTSUBMIT_BINHOST="http://192.168.66.163/xpressreal-openfyde/current"
