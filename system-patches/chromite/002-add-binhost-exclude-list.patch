@@ -1,0 +1,64 @@
+diff --git a/service/sysroot.py b/service/sysroot.py
+--- a/service/sysroot.py
++++ b/service/sysroot.py
+@@ -1137,6 +1137,23 @@
+                         ]
+                     )
+ 
++                    # Add packages listed in overlay binhost-exclude.conf files
++                    # to usepkg-exclude, so they are always built from source
++                    # even without a .bashrc patch.
++                    listed_pkgs = _GetBinhostExcludedPackages(sysroot)
++                    listed_pkgs = [
++                        pkg for pkg in listed_pkgs if pkg not in patched_pkgs
++                    ]
++                    if listed_pkgs:
++                        listed_pkgs_str = " ".join(listed_pkgs)
++                        emerge_flags.append(f"--usepkg-exclude={listed_pkgs_str}")
++                        logging.info(
++                            "Excluding %d listed packages from binary package "
++                            "use (binhost-exclude.conf): %s",
++                            len(listed_pkgs),
++                            listed_pkgs_str,
++                        )
++
+                     cros_build_lib.sudo_run(
+                         emerge_cmd + emerge_flags + packages,
+                         preserve_env=True,
+@@ -1278,6 +1295,36 @@
+ 
+     return packages
+ 
++
++def _GetBinhostExcludedPackages(sysroot: sysroot_lib.Sysroot) -> List[str]:
++    """Get packages listed in overlay binhost-exclude.conf files.
++
++    Scans every overlay of the sysroot for a top-level binhost-exclude.conf
++    file. Each line names one package (or emerge atom) that must always be
++    built from source instead of using binary packages, regardless of
++    whether it has a .bashrc patch. Blank lines and '#' comments are
++    ignored.
++
++    Args:
++        sysroot: The sysroot to scan overlays for.
++
++    Returns:
++        List of package atoms.
++    """
++    packages = []
++
++    for overlay in sysroot.get_overlays():
++        exclude_file = overlay / "binhost-exclude.conf"
++        if not exclude_file.is_file():
++            continue
++
++        for line in exclude_file.read_text(encoding="utf-8").splitlines():
++            atom = line.split("#", 1)[0].strip()
++            if atom and atom not in packages:
++                packages.append(atom)
++
++    return packages
++
+ 
+ def _GetBaseInstallPackages(
+     sysroot: Union[str, os.PathLike],
