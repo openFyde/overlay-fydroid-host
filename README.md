@@ -109,6 +109,7 @@ the CrOS source root**, so the target is unambiguous:
 | --- | --- |
 | `src/third_party/chromiumos-overlay/001-unmask-vim-and-insert-fydroid-host-as-sdk.patch` | `<cros-root>/src/third_party/chromiumos-overlay` |
 | `chromite/001-add-termina-dlc-force-build-ebuild-with-bashrc.patch` | `<cros-root>/chromite` |
+| `chromite/003-add-dlc-file-contexts-support.patch` | `<cros-root>/chromite` |
 
 The same mirroring is used for **license files** shipped under a `.../licenses/`
 sub-directory; these are *copied* (not patched) into the target tree:
