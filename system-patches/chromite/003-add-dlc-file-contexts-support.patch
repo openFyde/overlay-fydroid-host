@@ -1,5 +1,5 @@
 diff --git a/lib/dlc_lib.py b/lib/dlc_lib.py
-index 626b333fd2..bac4bde3b5 100644
+index 626b333fd2..6d4aacfccf 100644
 --- a/lib/dlc_lib.py
 +++ b/lib/dlc_lib.py
 @@ -917,6 +917,15 @@ class DlcGenerator:
@@ -18,3 +18,11 @@ index 626b333fd2..bac4bde3b5 100644
              ret = cros_build_lib.run(
                  mksquashfs,
                  capture_output=True,
+@@ -939,6 +948,7 @@ class DlcGenerator:
+             ret = cros_build_lib.run(
+                 [
+                     "unsquashfs",
++                    "-no-xattrs",
+                     "-d",
+                     squashfs_out,
+                     self.dest_image,
